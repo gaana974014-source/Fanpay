@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f9ff;
+      color: #111;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #0D47A1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background: #0D47A1;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #e3f2fd;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      background: #0D47A1;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📜 Transaction History</h2>
+  <table id="historyTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>UPI ID</th>
+        <th>Amount</th>
+        <th>Transaction ID</th>
+        <th>Date</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button onclick="window.location.href='index.html'">Back to Payment</button>
+
+  <script>
+    const history = JSON.parse(localStorage.getItem("transactionHistory") || "[]");
+    const tbody = document.querySelector("#historyTable tbody");
+
+    if (history.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='6'>No transactions yet</td></tr>";
+    } else {
+      history.reverse().forEach(tx => {
+        const row = `<tr>
+          <td>${tx.name}</td>
+          <td>${tx.upi}</td>
+          <td>₹${tx.amount}</td>
+          <td>${tx.txid}</td>
+          <td>${tx.date}</td>
+          <td>${tx.time}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+  </script>
+
+</body>
+</html>

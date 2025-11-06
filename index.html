@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FanPay</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #b0b3b5, #b4babc);
+      color: rgb(49, 41, 41);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: rgba(242, 238, 238, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 320px;
+    }
+    input {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      background: #165391;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>FanPay Payment</h2>
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="text" id="upi" placeholder="Enter UPI ID"><br>
+    <input type="number" id="amount" placeholder="Enter Amount"><br>
+    <button onclick="payNow()">Pay Now</button>
+  </div>
+
+  <script>
+    function generateTxID() {
+      // Generate 15-digit Transaction ID
+      return "TXN" + Math.floor(100000000000000 + Math.random() * 900000000000000);
+    }
+
+    function payNow() {
+      const name = document.getElementById("name").value.trim();
+      const upi = document.getElementById("upi").value.trim();
+      const amount = document.getElementById("amount").value.trim();
+
+      if (!name || !upi || !amount) {
+        alert("Please fill all details");
+        return;
+      }
+
+      const txid = generateTxID();
+      const now = new Date();
+      const date = now.toLocaleDateString();
+      const time = now.toLocaleTimeString();
+
+      const paymentData = { name, upi, amount, txid, date, time };
+
+      // Save data
+      localStorage.setItem("paymentData", JSON.stringify(paymentData));
+
+      // Redirect to success page
+      window.location.href = "success.html";
+    }
+  </script>
+
+</body>
+</html>
