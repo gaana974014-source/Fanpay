@@ -33,15 +33,21 @@
     tr:nth-child(even) {
       background: #e3f2fd;
     }
+    .btn-container {
+      text-align: center;
+      margin-top: 20px;
+    }
     button {
-      display: block;
-      margin: 20px auto;
       background: #0D47A1;
       color: white;
       border: none;
       padding: 10px 20px;
       border-radius: 10px;
       cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #09347a;
     }
   </style>
 </head>
@@ -62,26 +68,44 @@
     <tbody></tbody>
   </table>
 
-  <button onclick="window.location.href='index.html'">Back to Payment</button>
+  <div class="btn-container">
+    <button onclick="window.location.href='index.html'">⬅️ Back to Payment</button>
+    <button onclick="clearHistory()">🗑️ Clear All Transactions</button>
+  </div>
 
   <script>
-    const history = JSON.parse(localStorage.getItem("transactionHistory") || "[]");
+    // ✅ Load saved transactions
+    const history = JSON.parse(localStorage.getItem("paymentHistory") || "[]");
     const tbody = document.querySelector("#historyTable tbody");
 
-    if (history.length === 0) {
-      tbody.innerHTML = "<tr><td colspan='6'>No transactions yet</td></tr>";
-    } else {
-      history.reverse().forEach(tx => {
-        const row = `<tr>
-          <td>${tx.name}</td>
-          <td>${tx.upi}</td>
-          <td>₹${tx.amount}</td>
-          <td>${tx.txid}</td>
-          <td>${tx.date}</td>
-          <td>${tx.time}</td>
-        </tr>`;
-        tbody.innerHTML += row;
-      });
+    function renderTable() {
+      tbody.innerHTML = "";
+      if (history.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='6'>No transactions yet</td></tr>";
+      } else {
+        history.slice().reverse().forEach(tx => {
+          const row = `<tr>
+            <td>${tx.name}</td>
+            <td>${tx.upi}</td>
+            <td>₹${tx.amount}</td>
+            <td>${tx.txid}</td>
+            <td>${tx.date}</td>
+            <td>${tx.time}</td>
+          </tr>`;
+          tbody.innerHTML += row;
+        });
+      }
+    }
+
+    renderTable();
+
+    // ✅ Clear all stored transactions
+    function clearHistory() {
+      if (confirm("Are you sure you want to delete all transactions?")) {
+        localStorage.removeItem("paymentHistory");
+        alert("All transaction history cleared!");
+        window.location.reload();
+      }
     }
   </script>
 

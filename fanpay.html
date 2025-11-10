@@ -144,7 +144,7 @@
     document.getElementById('d_amount').textContent = tx.amount || '-';
 
     // ✅ Generate fake UTR, TxID, and timestamp
-    const utr = '' + Math.floor(100000000000 + Math.random() * 900000000000);
+    const utr = 'U' + Math.floor(100000000000 + Math.random() * 900000000000);
     const transactionid = '' + Math.floor(1000000000000000 + Math.random() * 900000000000000);
     const now = new Date().toLocaleString();
 

@@ -26,7 +26,6 @@
       width: 340px;
     }
 
-    /* ✅ Tick Circle */
     .success-icon {
       width: 100px;
       height: 100px;
@@ -60,11 +59,10 @@
       100% { stroke-dasharray: 100 0; }
     }
 
-    /* ✅ Amount Style */
     .amount {
       font-size: 40px;
       font-weight: bold;
-      color: #ffb703; /* Orange */
+      color: #ffb703;
       margin: 10px 0 15px;
     }
 
@@ -95,7 +93,27 @@
       background: #0f3f23;
     }
 
-    /* ✅ Ad Banner - placed under button */
+    /* ✅ Logo section */
+    .logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .logos img {
+      width: 70px;
+      height: auto;
+      opacity: 0.9;
+      transition: transform 0.3s ease;
+    }
+
+    .logos img:hover {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+
     .ad-banner {
       background: linear-gradient(90deg, #2563eb, #3b82f6);
       padding: 12px;
@@ -134,7 +152,14 @@
 
     <button onclick="window.location.href='index.html'">DONE</button>
 
-    <!-- ✅ Ad shown below the DONE button -->
+    <!-- ✅ Logo Row (NPCI, UPI, Bank of Baroda) -->
+    <div class="logos">
+      <img src="npci.png" alt="NPCI Logo">
+      <img src="upi.png" alt="UPI Logo">
+      <img src="bob.png" alt="Bank of Baroda Logo">
+    </div>
+
+    <!-- Ad banner below logos -->
     <div class="ad-banner" id="adBanner">
       🎉 Get ₹25 Cashback on your next payment with FanPay!
     </div>
@@ -142,7 +167,6 @@
 
   <script>
     window.onload = function() {
-      // Load transaction details
       const data = localStorage.getItem("paymentData");
       if (!data) {
         document.getElementById("details").innerHTML = "<p>No transaction found.</p>";
@@ -156,11 +180,11 @@
         <p><strong>Name:</strong> ${p.name}</p>
         <p><strong>UPI ID:</strong> ${p.upi}</p>
         <p><strong>Transaction ID:</strong> ${p.txid}</p>
+        <p><strong>UTR:</strong> ${p.utr || '—'}</p>
         <p><strong>Date:</strong> ${p.date}</p>
         <p><strong>Time:</strong> ${p.time}</p>
       `;
 
-      // ✅ Rotating Ads under DONE button
       const ads = [
         "🎉 Get ₹25 Cashback on your next payment with FanPay!",
         "🔥 Flat 10% off on Zomato orders using FanPay UPI!",
