@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FanPay</title>
+
+  <!-- ✅ Add manifest and service worker registration -->
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log("✅ Service Worker registered"))
+        .catch(err => console.log("❌ Service Worker failed:", err));
+    }
+  </script>
+
   <style>
     body {
       font-family: 'Poppins', sans-serif;
@@ -67,13 +78,13 @@
 
   <!-- ✅ Logo Section -->
   <div class="logo-bar">
-    <img src="https://upload.wikimedia.org/wikipedia/en/9/93/NPCI_Logo.svg" alt="NPCI Logo">
+    
     <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI Logo">
-    <img src="https://upload.wikimedia.org/wikipedia/en/d/d2/Bank_of_Baroda_logo.svg" alt="Bank of Baroda Logo">
+
   </div>
 
   <div class="box">
-    <h2>💸 FanPay Payment</h2>
+    <h2>💸 FanPay</h2>
     <input type="text" id="name" placeholder="Enter Name"><br>
     <input type="text" id="upi" placeholder="Enter UPI ID"><br>
     <input type="number" id="amount" placeholder="Enter Amount"><br>
@@ -129,7 +140,7 @@
         audio.play();
       } catch (e) {}
 
-      alert(`✅ Payment of ₹${amount} sent successfully!\nTXN ID: ${txid}\nUTR: ${utr}`);
+    
 
       setTimeout(() => {
         window.location.href = "success.html";

@@ -1,11 +1,12 @@
 {
-  "name": "FanPay Demo",
+  "name": "FanPay - Smart UPI Payments",
   "short_name": "FanPay",
-  "description": "FanPay — Demo Wallet (NOT REAL)",
-  "start_url": "./fanpay_qr_demo.html",
+  "description": "FanPay — Smart UPI & Demo Wallet (NOT REAL)",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#0D47A1",
   "theme_color": "#2563eb",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "icons/logo.png",
