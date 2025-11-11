@@ -77,6 +77,13 @@
       color: #fff;
     }
 
+    /* ✅ Make the "Name" line bigger and bold */
+    .details .payment-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #e6e5e1;
+    }
+
     button {
       background: #14532d;
       color: white;
@@ -177,7 +184,7 @@
 
       document.getElementById("amountDisplay").textContent = "₹" + p.amount;
       document.getElementById("details").innerHTML = `
-        <p><strong>Name:</strong> ${p.name}</p>
+        <p class="payment-name"><strong>Name:</strong> ${p.name}</p>
         <p><strong>UPI ID:</strong> ${p.upi}</p>
         <p><strong>Transaction ID:</strong> ${p.txid}</p>
         <p><strong>UTR:</strong> ${p.utr || '—'}</p>
